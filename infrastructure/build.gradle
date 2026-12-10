@@ -1,19 +1,54 @@
 plugins {
     id 'java'
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
 }
 
-group = 'com.bancocordillera'
-version = '0.0.1-SNAPSHOT'
-
-repositories {
-    mavenCentral()
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(libs.versions.java.get().toInteger())
+    }
 }
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation project(':domain')
+    implementation project(':application')
+
+    implementation libs.spring.boot.starter.data.r2dbc
+    implementation libs.spring.boot.starter.liquibase
+    implementation libs.spring.boot.starter.webflux
+    implementation libs.spring.jdbc
+
+    runtimeOnly libs.h2.jdbc
+    runtimeOnly libs.r2dbc.h2
+
+    testImplementation libs.spring.boot.starter.data.r2dbc.test
+    testImplementation libs.spring.boot.starter.liquibase.test
+    testImplementation libs.spring.boot.starter.webflux.test
+    testImplementation libs.reactor.test
+
+    testRuntimeOnly libs.junit.platform.launcher
 }
 
-test {
-    useJUnitPlatform()
+// Las pruebas de rendimiento (tag "rendimiento") no corren con `test`: tienen su propia tarea.
+// Uso: ./gradlew :infrastructure:rendimientoTest  →  build/reports/rendimiento/resultados.md
+tasks.named('test', Test) {
+    useJUnitPlatform {
+        excludeTags 'rendimiento'
+    }
+}
+
+tasks.register('rendimientoTest', Test) {
+    description = 'Mide p95 de GET cuentas y POST transferencias (sección 6 del enunciado).'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'rendimiento'
+    }
+    outputs.upToDateWhen { false }
+    testLogging {
+        showStandardStreams = true
+    }
+    shouldRunAfter tasks.named('test')
 }
