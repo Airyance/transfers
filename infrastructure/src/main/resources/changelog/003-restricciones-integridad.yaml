@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-check-saldo-no-negativo
+      author: banco-cordillera
+      comment: Última barrera de integridad; el débito ya es condicional en la aplicación.
+      changes:
+        - sql:
+            sql: ALTER TABLE cuentas ADD CONSTRAINT ck_cuentas_saldo_no_negativo CHECK (saldo_disponible >= 0)

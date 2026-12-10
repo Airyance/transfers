@@ -1,0 +1,156 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-crear-tablas-base
+      author: banco-cordillera
+      changes:
+        - createTable:
+            tableName: cuentas
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: cliente_id
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tipo
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: alias
+                  type: varchar(80)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: numero_cuenta
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: saldo_disponible
+                  type: decimal(19, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: estado
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: transferencias
+            columns:
+              - column:
+                  name: id
+                  type: varchar(36)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: cuenta_origen_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: cuenta_destino_id
+                  type: varchar(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: monto
+                  type: decimal(19, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: descripcion
+                  type: varchar(255)
+              - column:
+                  name: fecha_hora_utc
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fecha_contable
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: estado
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: festivos
+            columns:
+              - column:
+                  name: fecha
+                  type: date
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: descripcion
+                  type: varchar(120)
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: idempotencia
+            columns:
+              - column:
+                  name: idempotency_key
+                  type: varchar(100)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: cliente_id
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: request_hash
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: response_status
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: response_body
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: creado_en_utc
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+
+        - createIndex:
+            indexName: idx_cuentas_cliente
+            tableName: cuentas
+            columns:
+              - column:
+                  name: cliente_id
+
+        - createIndex:
+            indexName: idx_transferencia_origen_fecha
+            tableName: transferencias
+            columns:
+              - column:
+                  name: cuenta_origen_id
+              - column:
+                  name: fecha_contable
+              - column:
+                  name: estado

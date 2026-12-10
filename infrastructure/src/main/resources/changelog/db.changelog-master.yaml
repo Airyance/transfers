@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: changelog/001-schema-inicial.yaml
+  - include:
+      file: changelog/002-datos-semilla.yaml
+  - include:
+      file: changelog/003-restricciones-integridad.yaml
+  - include:
+      file: changelog/004-idempotencia-por-cliente.yaml
