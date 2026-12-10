@@ -5,7 +5,6 @@ import com.bancocordillera.transfers.domain.exception.ConflictoIdempotenciaExcep
 import com.bancocordillera.transfers.domain.exception.CuentaNoEncontradaException;
 import com.bancocordillera.transfers.domain.exception.MismaCuentaException;
 import com.bancocordillera.transfers.domain.exception.OperacionCuentaNoPermitidaException;
-import com.bancocordillera.transfers.domain.exception.OperacionCuentaNoPermitidaException.RolCuenta;
 import com.bancocordillera.transfers.domain.exception.SaldoInsuficienteException;
 import com.bancocordillera.transfers.domain.exception.SolicitudInvalidaException;
 import com.bancocordillera.transfers.domain.exception.TopeDiarioExcedidoException;
@@ -72,9 +71,7 @@ public class GlobalErrorHandler implements ErrorWebExceptionHandler {
             case MismaCuentaException e -> new ErrorHttp(HttpStatus.UNPROCESSABLE_CONTENT, "MISMA_CUENTA",
                     "La cuenta de origen y destino no pueden ser la misma.");
             case OperacionCuentaNoPermitidaException e -> new ErrorHttp(HttpStatus.UNPROCESSABLE_CONTENT, "CUENTA_NO_HABILITADA",
-                    e.rol() == RolCuenta.DESTINO
-                            ? "La cuenta destino no está habilitada para recibir transferencias."
-                            : "La cuenta origen no está habilitada para realizar transferencias.");
+                    "La cuenta origen no está habilitada para realizar transferencias.");
             case SaldoInsuficienteException e -> new ErrorHttp(HttpStatus.UNPROCESSABLE_CONTENT, "SALDO_INSUFICIENTE",
                     "El saldo disponible de la cuenta origen es insuficiente.");
             case TopeDiarioExcedidoException e -> new ErrorHttp(HttpStatus.UNPROCESSABLE_CONTENT, "TOPE_DIARIO_EXCEDIDO",

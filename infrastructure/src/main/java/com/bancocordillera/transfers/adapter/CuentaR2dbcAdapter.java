@@ -60,7 +60,6 @@ public class CuentaR2dbcAdapter implements CuentaRepositoryPort {
                         UPDATE cuentas
                         SET saldo_disponible = saldo_disponible + :monto
                         WHERE id = :id
-                          AND estado = 'ACTIVA'
                         """)
                 .bind("monto", monto)
                 .bind("id", cuentaId)
