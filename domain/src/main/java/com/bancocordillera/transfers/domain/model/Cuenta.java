@@ -37,8 +37,12 @@ public record Cuenta(
         return "••••" + ultimosCuatro;
     }
 
+    /** Solo una cuenta ACTIVA puede debitarse ("Cuenta BLOQUEADA: no puede debitarse"). */
     public Cuenta debitar(BigDecimal monto) {
-        validarOperacion(monto);
+        validarMonto(monto);
+        if (estado != EstadoCuenta.ACTIVA) {
+            throw new IllegalStateException("La cuenta " + id + " no está activa");
+        }
         if (saldoDisponible.compareTo(monto) < 0) {
             throw new IllegalStateException("Saldo insuficiente en la cuenta " + id);
         }
@@ -53,8 +57,9 @@ public record Cuenta(
         );
     }
 
+    /** El bloqueo solo restringe débitos: una cuenta BLOQUEADA sí puede recibir créditos. */
     public Cuenta acreditar(BigDecimal monto) {
-        validarOperacion(monto);
+        validarMonto(monto);
         return new Cuenta(
                 id,
                 clienteId,
@@ -66,10 +71,7 @@ public record Cuenta(
         );
     }
 
-    private void validarOperacion(BigDecimal monto) {
-        if (estado != EstadoCuenta.ACTIVA) {
-            throw new IllegalStateException("La cuenta " + id + " no está activa");
-        }
+    private static void validarMonto(BigDecimal monto) {
         if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("El monto debe ser mayor que cero");
         }

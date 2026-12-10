@@ -1,30 +1,63 @@
-HELP.md
-.gradle
+### Gradle ###
+.gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
+# Propiedades locales (rutas de JDK, credenciales de repositorios)
+local.properties
+gradle-local.properties
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+### Spring Boot / Spring Initializr ###
+HELP.md
+
+### Base de datos H2 en archivo (por si se cambia la URL a modo archivo) ###
+*.mv.db
+*.trace.db
+*.lock.db
+
+### Logs, volcados y temporales ###
+*.log
+logs/
+*.hprof
+hs_err_pid*.log
+replay_pid*.log
+*.tmp
+*.swp
+*~
+
+### Secretos y configuración local (nunca al repositorio) ###
+.env
+.env.*
+!.env.example
+application-local.yaml
+application-local.yml
+application-local.properties
+*.pem
+*.key
+*.p12
+*.jks
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
+
+### Eclipse / STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
 
 ### NetBeans ###
 /nbproject/private/
@@ -35,3 +68,11 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Sistema operativo ###
+.DS_Store
+Thumbs.db
+desktop.ini
+
+### Herramientas de IA locales ###
+.claude/

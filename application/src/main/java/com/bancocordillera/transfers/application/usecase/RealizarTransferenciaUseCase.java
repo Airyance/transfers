@@ -11,7 +11,6 @@ import com.bancocordillera.transfers.domain.exception.ConflictoIdempotenciaExcep
 import com.bancocordillera.transfers.domain.exception.CuentaNoEncontradaException;
 import com.bancocordillera.transfers.domain.exception.MismaCuentaException;
 import com.bancocordillera.transfers.domain.exception.OperacionCuentaNoPermitidaException;
-import com.bancocordillera.transfers.domain.exception.OperacionCuentaNoPermitidaException.RolCuenta;
 import com.bancocordillera.transfers.domain.exception.SaldoInsuficienteException;
 import com.bancocordillera.transfers.domain.exception.TopeDiarioExcedidoException;
 import com.bancocordillera.transfers.domain.model.ComprobanteTransferencia;
@@ -149,11 +148,9 @@ public class RealizarTransferenciaUseCase {
         if (!destino.clienteId().equals(cmd.clienteId())) {
             return Mono.error(new AccesoDenegadoException("La cuenta destino no pertenece al cliente autenticado."));
         }
+        // Solo el origen debe estar ACTIVO: el bloqueo impide debitar, no recibir (contrato 4.2 y glosario).
         if (origen.estado() != Cuenta.EstadoCuenta.ACTIVA) {
-            return Mono.error(new OperacionCuentaNoPermitidaException(RolCuenta.ORIGEN, origen.id()));
-        }
-        if (destino.estado() != Cuenta.EstadoCuenta.ACTIVA) {
-            return Mono.error(new OperacionCuentaNoPermitidaException(RolCuenta.DESTINO, destino.id()));
+            return Mono.error(new OperacionCuentaNoPermitidaException(origen.id()));
         }
         if (origen.saldoDisponible().compareTo(cmd.monto()) < 0) {
             return Mono.error(new SaldoInsuficienteException(origen.id()));
@@ -192,7 +189,8 @@ public class RealizarTransferenciaUseCase {
 
         Mono<Void> credito = Mono.defer(() -> cuentaRepositoryPort.acreditar(destino.id(), cmd.monto()))
                 .filter(Boolean::booleanValue)
-                .switchIfEmpty(Mono.error(() -> new OperacionCuentaNoPermitidaException(RolCuenta.DESTINO, destino.id())))
+                // Bajo el bloqueo FOR UPDATE la cuenta no puede desaparecer; si ocurriera, se revierte todo.
+                .switchIfEmpty(Mono.error(() -> new CuentaNoEncontradaException(destino.id())))
                 .then();
 
         return debito

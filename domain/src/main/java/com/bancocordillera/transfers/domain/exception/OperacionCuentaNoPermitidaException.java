@@ -1,22 +1,15 @@
 package com.bancocordillera.transfers.domain.exception;
 
-import java.util.Locale;
-import java.util.Objects;
-
-/** La cuenta origen o destino no está habilitada (por ejemplo, BLOQUEADA). */
+/**
+ * La cuenta origen no está habilitada para debitar (estado BLOQUEADA).
+ *
+ * <p>Según el contrato (422 CUENTA_NO_HABILITADA "la cuenta origen está BLOQUEADA") y el glosario
+ * ("Cuenta BLOQUEADA: no puede debitarse"), el bloqueo solo restringe débitos: una cuenta destino
+ * bloqueada sí recibe el crédito. Ver supuesto S-04 en DECISIONES.md.
+ */
 public class OperacionCuentaNoPermitidaException extends ExcepcionDominio {
 
-    public enum RolCuenta { ORIGEN, DESTINO }
-
-    private final RolCuenta rol;
-
-    public OperacionCuentaNoPermitidaException(RolCuenta rol, String cuentaId) {
-        super("CUENTA_NO_PERMITIDA",
-                "La cuenta " + Objects.requireNonNull(rol).name().toLowerCase(Locale.ROOT) + " " + cuentaId + " no está activa");
-        this.rol = rol;
-    }
-
-    public RolCuenta rol() {
-        return rol;
+    public OperacionCuentaNoPermitidaException(String cuentaOrigenId) {
+        super("CUENTA_NO_PERMITIDA", "La cuenta origen " + cuentaOrigenId + " no está activa");
     }
 }
