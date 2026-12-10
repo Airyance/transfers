@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-pk-idempotencia-clave-cliente
+      author: banco-cordillera
+      comment: >
+        La idempotencia se consulta por (clave, cliente); la llave primaria debe ser la misma
+        para que dos clientes distintos puedan usar la misma clave sin colisionar.
+      changes:
+        - dropPrimaryKey:
+            tableName: idempotencia
+        - addPrimaryKey:
+            tableName: idempotencia
+            columnNames: idempotency_key, cliente_id
+            constraintName: pk_idempotencia

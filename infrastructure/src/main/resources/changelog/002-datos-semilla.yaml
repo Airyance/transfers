@@ -1,0 +1,130 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-datos-semilla-guia
+      author: banco-cordillera
+      changes:
+        # Cuentas semilla (Sección 4.1 de la guía)
+        - insert:
+            tableName: cuentas
+            columns:
+              - column: { name: id, value: "CTA-7Q2M" }
+              - column: { name: cliente_id, value: "CLI-0007" }
+              - column: { name: tipo, value: "AHORROS" }
+              - column: { name: alias, value: "Ahorro nómina" }
+              - column: { name: numero_cuenta, value: "045712094821" }
+              - column: { name: saldo_disponible, valueNumeric: 7850000.00 }
+              - column: { name: estado, value: "ACTIVA" }
+
+        - insert:
+            tableName: cuentas
+            columns:
+              - column: { name: id, value: "CTA-3K9D" }
+              - column: { name: cliente_id, value: "CLI-0007" }
+              - column: { name: tipo, value: "CORRIENTE" }
+              - column: { name: alias, value: "Gastos casa" }
+              - column: { name: numero_cuenta, value: "098133764821" }
+              - column: { name: saldo_disponible, valueNumeric: 1200000.00 }
+              - column: { name: estado, value: "ACTIVA" }
+
+        - insert:
+            tableName: cuentas
+            columns:
+              - column: { name: id, value: "CTA-8W1P" }
+              - column: { name: cliente_id, value: "CLI-0007" }
+              - column: { name: tipo, value: "AHORROS" }
+              - column: { name: alias, value: "Viaje" }
+              - column: { name: numero_cuenta, value: "045755320193" }
+              - column: { name: saldo_disponible, valueNumeric: 350000.00 }
+              - column: { name: estado, value: "BLOQUEADA" }
+
+        - insert:
+            tableName: cuentas
+            columns:
+              - column: { name: id, value: "CTA-5R6T" }
+              - column: { name: cliente_id, value: "CLI-0012" }
+              - column: { name: tipo, value: "AHORROS" }
+              - column: { name: alias, value: "Principal" }
+              - column: { name: numero_cuenta, value: "045790017730" }
+              - column: { name: saldo_disponible, valueNumeric: 22400000.00 }
+              - column: { name: estado, value: "ACTIVA" }
+
+        - insert:
+            tableName: cuentas
+            columns:
+              - column: { name: id, value: "CTA-9H4L" }
+              - column: { name: cliente_id, value: "CLI-0012" }
+              - column: { name: tipo, value: "CORRIENTE" }
+              - column: { name: alias, value: "Proveedores" }
+              - column: { name: numero_cuenta, value: "098100452208" }
+              - column: { name: saldo_disponible, valueNumeric: 3100000.00 }
+              - column: { name: estado, value: "ACTIVA" }
+
+        - insert:
+            tableName: festivos
+            columns:
+              - column: { name: fecha, valueDate: "2026-12-08" }
+              - column: { name: descripcion, value: "Inmaculada Concepción" }
+        - insert:
+            tableName: festivos
+            columns:
+              - column: { name: fecha, valueDate: "2026-12-25" }
+              - column: { name: descripcion, value: "Navidad" }
+        - insert:
+            tableName: festivos
+            columns:
+              - column: { name: fecha, valueDate: "2027-01-01" }
+              - column: { name: descripcion, value: "Año Nuevo" }
+        - insert:
+            tableName: festivos
+            columns:
+              - column: { name: fecha, valueDate: "2027-01-11" }
+              - column: { name: descripcion, value: "Día de los Reyes Magos" }
+
+        # Transferencias ya aplicadas (Sección 4.1 de la guía)
+        - insert:
+            tableName: transferencias
+            columns:
+              - column: { name: id, value: "TRF-0001" }
+              - column: { name: cuenta_origen_id, value: "CTA-3K9D" }
+              - column: { name: cuenta_destino_id, value: "CTA-7Q2M" }
+              - column: { name: monto, valueNumeric: 900000.00 }
+              - column: { name: descripcion, value: "Transferencia semilla TRF-0001" }
+              - column: { name: fecha_hora_utc, value: "2026-12-05 15:00:00+00" }
+              - column: { name: fecha_contable, valueDate: "2026-12-07" }
+              - column: { name: estado, value: "COMPLETADA" }
+
+        - insert:
+            tableName: transferencias
+            columns:
+              - column: { name: id, value: "TRF-0002" }
+              - column: { name: cuenta_origen_id, value: "CTA-7Q2M" }
+              - column: { name: cuenta_destino_id, value: "CTA-3K9D" }
+              - column: { name: monto, valueNumeric: 4500000.00 }
+              - column: { name: descripcion, value: "Transferencia semilla TRF-0002" }
+              - column: { name: fecha_hora_utc, value: "2026-12-08 01:40:00+00" }
+              - column: { name: fecha_contable, valueDate: "2026-12-09" }
+              - column: { name: estado, value: "COMPLETADA" }
+
+        - insert:
+            tableName: transferencias
+            columns:
+              - column: { name: id, value: "TRF-0003" }
+              - column: { name: cuenta_origen_id, value: "CTA-7Q2M" }
+              - column: { name: cuenta_destino_id, value: "CTA-3K9D" }
+              - column: { name: monto, valueNumeric: 3000000.00 }
+              - column: { name: descripcion, value: "Transferencia semilla TRF-0003" }
+              - column: { name: fecha_hora_utc, value: "2026-12-09 19:10:00+00" }
+              - column: { name: fecha_contable, valueDate: "2026-12-09" }
+              - column: { name: estado, value: "COMPLETADA" }
+
+        - insert:
+            tableName: transferencias
+            columns:
+              - column: { name: id, value: "TRF-0004" }
+              - column: { name: cuenta_origen_id, value: "CTA-5R6T" }
+              - column: { name: cuenta_destino_id, value: "CTA-9H4L" }
+              - column: { name: monto, valueNumeric: 2000000.00 }
+              - column: { name: descripcion, value: "Transferencia semilla TRF-0004" }
+              - column: { name: fecha_hora_utc, value: "2026-12-09 16:30:00+00" }
+              - column: { name: fecha_contable, valueDate: "2026-12-09" }
+              - column: { name: estado, value: "COMPLETADA" }
